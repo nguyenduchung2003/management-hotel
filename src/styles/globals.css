@@ -1,1 +1,93 @@
+/* antd (CSS-in-JS) được bọc trong @layer antd: thắng preflight nhưng thua utility của Tailwind. */
+@layer theme, base, antd, components, utilities;
+
 @import "tailwindcss";
+
+/* Design tokens — đồng bộ với Figma "Homestay UI Kit" */
+@theme {
+	--color-gold: #bf882e;
+	--color-gold-dark: #9e7026;
+	--color-forest: #0f332c;
+	--color-ink: #222222;
+	--color-body: #333333;
+	--color-muted: #949494;
+	--color-line: #dee2e6;
+	--color-mist: #f5f5f5;
+	--color-success: #2e7d5b;
+	--color-danger: #c0392b;
+
+	--animate-fade-up: fade-up 0.8s ease both;
+
+	@keyframes fade-up {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
+
+@theme inline {
+	--font-serif: var(--font-playfair), Georgia, serif;
+	--font-sans: var(--font-raleway), system-ui, sans-serif;
+}
+
+@utility container-site {
+	margin-inline: auto;
+	width: 100%;
+	max-width: 1232px;
+	padding-inline: 16px;
+}
+
+@utility eyebrow {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+@layer base {
+	body {
+		background: #ffffff;
+		color: var(--color-body);
+		font-family: var(--font-sans);
+		font-size: 14px;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+}
+
+/* antd tô màu & bỏ outline cho mọi thẻ <a> trong layer antd — trả lại màu kế thừa từ ngữ cảnh
+   và viền focus cho người dùng bàn phím. Đặt ở layer components để thắng antd, thua utilities. */
+@layer components {
+	a {
+		color: inherit;
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--color-gold);
+		outline-offset: 2px;
+	}
+}
+
+@media print {
+	header,
+	footer,
+	.no-print {
+		display: none !important;
+	}
+}

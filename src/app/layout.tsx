@@ -1,35 +1,43 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Playfair_Display, Raleway } from 'next/font/google';
 import '@/styles/globals.css';
 import { Providers } from '@/config/providers';
-import { SiteHeader } from '@/components/organisms/SiteHeader';
-import { SiteFooter } from '@/components/organisms/SiteFooter';
-import { FloatingContact } from '@/components/organisms/FloatingContact';
+import { SITE } from '@/config/site';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { FloatingContact } from '@/components/layout/FloatingContact';
+import { getHomestayInfo } from '@/repository/homestayRepository';
 
-const geistSans = Geist({
-	variable: '--font-geist-sans',
-	subsets: ['latin'],
+const playfair = Playfair_Display({
+	variable: '--font-playfair',
+	subsets: ['latin', 'vietnamese'],
+	style: ['normal', 'italic'],
 });
 
-const geistMono = Geist_Mono({
-	variable: '--font-geist-mono',
-	subsets: ['latin'],
+const raleway = Raleway({
+	variable: '--font-raleway',
+	subsets: ['latin', 'vietnamese'],
 });
 
 export const metadata: Metadata = {
-	title: 'QuanLyKhachSan — Đặt phòng khách sạn & homestay',
-	description: 'Nền tảng đặt phòng khách sạn và homestay trên khắp Việt Nam.',
+	title: {
+		default: `${SITE.name} — Boutique Homestay giữa lòng phố cổ Hà Nội`,
+		template: `%s | ${SITE.name}`,
+	},
+	description: SITE.description,
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+	const info = await getHomestayInfo();
+
 	return (
-		<html lang="vi" className={`${geistSans.variable} ${geistMono.variable}`}>
-			<body className="flex min-h-screen flex-col bg-gray-50 text-gray-900">
+		<html lang="vi" className={`${playfair.variable} ${raleway.variable}`}>
+			<body className="flex min-h-screen flex-col">
 				<Providers>
-					<SiteHeader />
+					<SiteHeader info={info} />
 					<main className="flex-1">{children}</main>
-					<SiteFooter />
-					<FloatingContact />
+					<SiteFooter info={info} />
+					<FloatingContact info={info} />
 				</Providers>
 			</body>
 		</html>
