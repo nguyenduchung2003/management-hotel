@@ -14,7 +14,10 @@ import { downloadReservationIcs } from '@/utils/calendar';
 const HEADLINES: Record<ReservationStatus, { icon: IconName; text: string }> = {
 	confirmed: { icon: 'check', text: 'Đặt phòng thành công!' },
 	pending_payment: { icon: 'clock', text: 'Đặt phòng đang chờ thanh toán' },
+	checked_in: { icon: 'home', text: 'Chúc bạn có kỳ nghỉ thật vui!' },
+	checked_out: { icon: 'check', text: 'Cảm ơn bạn đã lưu trú!' },
 	cancelled: { icon: 'close', text: 'Đặt phòng đã huỷ' },
+	no_show: { icon: 'close', text: 'Đặt phòng được ghi nhận là không đến' },
 };
 
 export function ReservationConfirmation({ code, info }: { code: string; info: HomestayInfo }) {

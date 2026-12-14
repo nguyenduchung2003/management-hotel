@@ -12,13 +12,8 @@ import { ROUTES } from '@/config/site';
 import { getHomestayInfo } from '@/repository/homestayRepository';
 import { getAmenities, getRatePlans, getRoomBySlug, getRooms } from '@/repository/roomRepository';
 
-// Slug ngoài danh sách build → 404 thật. Khi phòng do BE quản lý: bỏ dòng này và dùng `revalidate`.
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-	const rooms = await getRooms();
-	return rooms.map((room) => ({ slug: room.slug }));
-}
+// Hạng phòng do quản trị thêm/sửa — render theo yêu cầu, slug không tồn tại → notFound().
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(props: PageProps<'/phong/[slug]'>): Promise<Metadata> {
 	const { slug } = await props.params;

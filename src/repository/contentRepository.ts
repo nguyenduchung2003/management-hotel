@@ -1,11 +1,5 @@
-import {
-	EXTRA_SERVICES,
-	GALLERY,
-	HERO_SLIDES,
-	OFFERS,
-	REVIEWS,
-	SERVICE_FEATURES,
-} from '@/mocks/content';
+import { EXTRA_SERVICES, GALLERY, HERO_SLIDES, OFFERS, REVIEWS, SERVICE_FEATURES, SITE_IMAGES } from '@/mocks/content';
+import { apiGetOr } from '@/repository/apiClient';
 import { respond } from '@/repository/mockClient';
 import type {
 	ExtraService,
@@ -14,34 +8,42 @@ import type {
 	Offer,
 	Review,
 	ServiceFeature,
+	SiteImages,
 } from '@/types/homestay';
 
-// GET /api/hero-slides
+// Nội dung do quản trị sửa trong fe_admin (mock-api lọc sẵn mục đang bật và trong lịch hiển thị).
+
+// GET /api/content/hero-slides
 export function getHeroSlides(): Promise<HeroSlide[]> {
-	return respond(HERO_SLIDES);
+	return apiGetOr('/content/hero-slides', HERO_SLIDES);
 }
 
-// GET /api/offers
+// GET /api/content/offers
 export function getOffers(): Promise<Offer[]> {
-	return respond(OFFERS);
+	return apiGetOr('/content/offers', OFFERS);
 }
 
-// GET /api/services
+// GET /api/content/services
 export function getServiceFeatures(): Promise<ServiceFeature[]> {
-	return respond(SERVICE_FEATURES);
+	return apiGetOr('/content/services', SERVICE_FEATURES);
 }
 
-// GET /api/services/extra
+// Danh sách tiện ích phụ — cố định theo bộ icon của site.
 export function getExtraServices(): Promise<ExtraService[]> {
-	return respond(EXTRA_SERVICES);
+	return respond(EXTRA_SERVICES, 0);
 }
 
-// GET /api/reviews
+// GET /api/content/reviews
 export function getReviews(): Promise<Review[]> {
-	return respond(REVIEWS);
+	return apiGetOr('/content/reviews', REVIEWS);
 }
 
-// GET /api/gallery
+// GET /api/content/gallery
 export function getGallery(): Promise<GalleryImage[]> {
-	return respond(GALLERY);
+	return apiGetOr('/content/gallery', GALLERY);
+}
+
+// GET /api/site-images — ảnh banner đầu trang và các ảnh đơn lẻ
+export function getSiteImages(): Promise<SiteImages> {
+	return apiGetOr('/site-images', SITE_IMAGES);
 }

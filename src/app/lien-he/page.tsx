@@ -4,8 +4,8 @@ import { ContactForm } from '@/components/sections/ContactForm';
 import { MapEmbed } from '@/components/sections/MapEmbed';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { GoldDivider, SectionHeading } from '@/components/ui/SectionHeading';
+import { getSiteImages } from '@/repository/contentRepository';
 import { getFaqs, getHomestayInfo, getTravelDirections } from '@/repository/homestayRepository';
-import { photo } from '@/utils/image';
 
 export const metadata: Metadata = {
 	title: 'Liên hệ',
@@ -16,7 +16,7 @@ const TOPICS = ['Đặt phòng', 'Ưu đãi / gói nghỉ dưỡng', 'Dịch v�
 
 export default async function ContactPage(props: PageProps<'/lien-he'>) {
 	const params = await props.searchParams;
-	const [info, faqs, directions] = await Promise.all([getHomestayInfo(), getFaqs(), getTravelDirections()]);
+	const [info, faqs, directions, images] = await Promise.all([getHomestayInfo(), getFaqs(), getTravelDirections(), getSiteImages()]);
 	const offerTopic = typeof params.topic === 'string' ? params.topic.slice(0, 80) : undefined;
 
 	const contacts: { icon: IconName; label: string; value: string; href?: string }[] = [
@@ -35,7 +35,7 @@ export default async function ContactPage(props: PageProps<'/lien-he'>) {
 			<PageHero
 				title="Liên hệ"
 				subtitle="Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn 24/7."
-				image={photo('hs-contact-hero', 1920, 1040)}
+				image={images.contactHero}
 			/>
 
 			<section className="container-site grid gap-12 py-20 lg:grid-cols-[440px_1fr] lg:py-24">

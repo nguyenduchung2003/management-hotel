@@ -5,7 +5,7 @@ import { BookingBar } from '@/components/sections/BookingBar';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { getHomestayInfo } from '@/repository/homestayRepository';
 import { getAmenities, getRooms } from '@/repository/roomRepository';
-import { photo } from '@/utils/image';
+import { getSiteImages } from '@/repository/contentRepository';
 
 export const metadata: Metadata = {
 	title: 'Phòng & Suite',
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 };
 
 export default async function RoomsPage() {
-	const [info, rooms, amenities] = await Promise.all([getHomestayInfo(), getRooms(), getAmenities()]);
+	const [info, rooms, amenities, images] = await Promise.all([getHomestayInfo(), getRooms(), getAmenities(), getSiteImages()]);
 
 	return (
 		<>
 			<PageHero
 				title="Phòng & Suite"
 				subtitle={`${info.roomCount} phòng nghỉ phong cách Đông Dương – mỗi phòng là một câu chuyện riêng về Hà Nội xưa.`}
-				image={photo('hs-rooms-hero', 1920, 1040)}
+				image={images.roomsHero}
 			/>
 			<div className="container-site relative z-10 -mt-12">
 				<BookingBar />

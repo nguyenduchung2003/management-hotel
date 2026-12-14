@@ -5,9 +5,8 @@ import { ReviewCard } from '@/components/sections/ReviewCard';
 import { Icon } from '@/components/ui/Icon';
 import { Photo } from '@/components/ui/Photo';
 import { GoldDivider, SectionHeading } from '@/components/ui/SectionHeading';
-import { getReviews } from '@/repository/contentRepository';
+import { getReviews, getSiteImages } from '@/repository/contentRepository';
 import { getAboutContent, getHomestayInfo } from '@/repository/homestayRepository';
-import { photo } from '@/utils/image';
 
 export const metadata: Metadata = {
 	title: 'Giới thiệu',
@@ -15,24 +14,24 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-	const [info, about, reviews] = await Promise.all([getHomestayInfo(), getAboutContent(), getReviews()]);
+	const [info, about, reviews, images] = await Promise.all([getHomestayInfo(), getAboutContent(), getReviews(), getSiteImages()]);
 
 	return (
 		<>
 			<PageHero
 				title="Về chúng tôi"
 				subtitle="Câu chuyện về một ngôi nhà ống cổ và những người yêu Hà Nội."
-				image={photo('hs-about-hero', 1920, 1040)}
+				image={images.aboutHero}
 			/>
 
 			<section className="container-site grid items-center gap-14 py-20 lg:grid-cols-[600px_1fr] lg:gap-20 lg:py-24">
 				<div className="grid grid-cols-[1.4fr_1fr] items-end gap-4 md:gap-5">
 					<div className="relative aspect-[340/540] bg-forest">
-						<Photo src={photo('hs-old-house', 680, 1080)} alt="Ngôi nhà ống xưa" sizes="(min-width: 1024px) 340px, 55vw" />
+						<Photo src={images.aboutOldHouse} alt="Ngôi nhà ống xưa" sizes="(min-width: 1024px) 340px, 55vw" />
 					</div>
 					<div className="flex flex-col gap-4 md:gap-5">
 						<div className="relative aspect-[240/280] bg-forest">
-							<Photo src={photo('hs-host', 480, 560)} alt="Chủ nhà" sizes="(min-width: 1024px) 240px, 40vw" />
+							<Photo src={images.aboutHost} alt="Chủ nhà" sizes="(min-width: 1024px) 240px, 40vw" />
 						</div>
 						<div className="flex flex-col gap-1 bg-gold p-5 text-white md:p-6">
 							<span className="font-serif text-2xl font-bold lining-nums md:text-[32px]">Từ {info.foundedYear}</span>

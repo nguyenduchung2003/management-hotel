@@ -1,3 +1,4 @@
+// Dữ liệu mặc định khi không gọi được API (nguồn thật: mock-api/data/db.json, quản trị sửa trong fe_admin).
 import { ROUTES } from '@/config/site';
 import type {
 	ExtraService,
@@ -6,6 +7,7 @@ import type {
 	Offer,
 	Review,
 	ServiceFeature,
+	SiteImages,
 } from '@/types/homestay';
 import { photo } from '@/utils/image';
 
@@ -266,3 +268,19 @@ export const GALLERY: GalleryImage[] = [
 	galleryItem('spa-room', 'Phòng trị liệu', 'spa', 'landscape'),
 	galleryItem('night-market', 'Chợ đêm phố cổ', 'old-quarter', 'square'),
 ];
+
+export const SITE_IMAGES: SiteImages = {
+	homeFacade: photo('hs-facade', 720, 1080),
+	homeInterior: photo('hs-interior', 432, 600),
+	homeTourBanner: photo('hs-tour-banner', 2400, 640),
+	roomsHero: photo('hs-rooms-hero', 1920, 1040),
+	offersHero: photo('hs-offers-hero', 1920, 1040),
+	servicesHero: photo('hs-services-hero', 1920, 1040),
+	galleryHero: photo('hs-gallery-hero', 1920, 1040),
+	galleryVideoCover: photo('hs-video-cover', 2400, 1120),
+	aboutHero: photo('hs-about-hero', 1920, 1040),
+	aboutOldHouse: photo('hs-old-house', 680, 1080),
+	aboutHost: photo('hs-host', 480, 560),
+	contactHero: photo('hs-contact-hero', 1920, 1040),
+	bestPricePopup: photo('hs-popup', 960, 400),
+};

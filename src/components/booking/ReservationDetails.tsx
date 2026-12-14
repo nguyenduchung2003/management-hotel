@@ -4,7 +4,7 @@ import { ROUTES } from '@/config/site';
 import type { Reservation } from '@/types/reservation';
 import { cn } from '@/utils/cn';
 import { formatVND } from '@/utils/money';
-import { PAYMENT_METHOD_LABELS, STATUS_LABELS } from '@/utils/reservationLabels';
+import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, STATUS_LABELS } from '@/utils/reservationLabels';
 import { formatStayDate, guestLabel } from '@/utils/stay';
 
 export function StatusBadge({ reservation }: { reservation: Reservation }) {
@@ -28,7 +28,7 @@ export function ReservationDetails({
 	const paymentLabel =
 		reservation.paymentMethod === 'pay_at_property'
 			? 'Thanh toán tại homestay khi nhận phòng'
-			: `${PAYMENT_METHOD_LABELS[reservation.paymentMethod]} · ${reservation.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán'}`;
+			: `${PAYMENT_METHOD_LABELS[reservation.paymentMethod]} · ${PAYMENT_STATUS_LABELS[reservation.paymentStatus]}`;
 
 	const rows: [string, string][] = [
 		['Phòng', `${reservation.roomName} · ${reservation.ratePlanName}`],

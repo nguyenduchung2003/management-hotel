@@ -5,8 +5,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ROUTES } from '@/config/site';
-import { getOffers } from '@/repository/contentRepository';
-import { photo } from '@/utils/image';
+import { getOffers, getSiteImages } from '@/repository/contentRepository';
 
 export const metadata: Metadata = {
 	title: 'Ưu đãi đặc biệt',
@@ -21,14 +20,14 @@ const BENEFITS: { icon: IconName; title: string; description: string }[] = [
 ];
 
 export default async function OffersPage() {
-	const offers = await getOffers();
+	const [offers, images] = await Promise.all([getOffers(), getSiteImages()]);
 
 	return (
 		<>
 			<PageHero
 				title="Ưu đãi đặc biệt"
 				subtitle="Đặt trực tiếp trên website để nhận mức giá tốt nhất cùng nhiều quyền lợi độc quyền."
-				image={photo('hs-offers-hero', 1920, 1040)}
+				image={images.offersHero}
 			/>
 			<section className="container-site py-16 lg:py-24">
 				<OffersGrid offers={offers} />

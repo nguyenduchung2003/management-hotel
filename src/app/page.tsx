@@ -18,10 +18,10 @@ import {
 	getOffers,
 	getReviews,
 	getServiceFeatures,
+	getSiteImages,
 } from '@/repository/contentRepository';
 import { getHomestayInfo } from '@/repository/homestayRepository';
 import { getRooms } from '@/repository/roomRepository';
-import { photo } from '@/utils/image';
 
 const HIGHLIGHTS: { icon: IconName; title: string; description: string }[] = [
 	{ icon: 'pin', title: 'Vị trí trung tâm', description: '5 phút đi bộ tới Hồ Gươm, chợ đêm và phố đi bộ.' },
@@ -38,13 +38,14 @@ const HIGHLIGHTS: { icon: IconName; title: string; description: string }[] = [
 ];
 
 export default async function HomePage() {
-	const [info, slides, rooms, offers, services, reviews] = await Promise.all([
+	const [info, slides, rooms, offers, services, reviews, images] = await Promise.all([
 		getHomestayInfo(),
 		getHeroSlides(),
 		getRooms(),
 		getOffers(),
 		getServiceFeatures(),
 		getReviews(),
+		getSiteImages(),
 	]);
 
 	return (
@@ -83,11 +84,11 @@ export default async function HomePage() {
 				</div>
 				<div className="grid grid-cols-[1.65fr_1fr] items-end gap-4 md:gap-6">
 					<div className="relative aspect-[2/3] bg-forest">
-						<Photo src={photo('hs-facade', 720, 1080)} alt="Mặt tiền homestay" sizes="(min-width: 1024px) 360px, 60vw" />
+						<Photo src={images.homeFacade} alt="Mặt tiền homestay" sizes="(min-width: 1024px) 360px, 60vw" />
 					</div>
 					<div className="flex flex-col gap-4 md:gap-6">
 						<div className="relative aspect-[216/300] bg-forest">
-							<Photo src={photo('hs-interior', 432, 600)} alt="Nội thất phòng" sizes="(min-width: 1024px) 216px, 35vw" />
+							<Photo src={images.homeInterior} alt="Nội thất phòng" sizes="(min-width: 1024px) 216px, 35vw" />
 						</div>
 						<div className="flex flex-col gap-2 bg-forest p-5 text-white md:p-6">
 							<span className="font-serif text-4xl font-bold text-gold lining-nums md:text-[44px]">
@@ -154,7 +155,7 @@ export default async function HomePage() {
 					href={`${ROUTES.services}#dua-don-tour`}
 					className="group relative flex min-h-[320px] flex-col justify-center gap-3.5 overflow-hidden bg-forest px-8 py-12 text-white md:px-16"
 				>
-					<Photo src={photo('hs-tour-banner', 2400, 640)} alt="" sizes="(min-width: 1232px) 1200px, 100vw" className="transition-transform duration-700 group-hover:scale-105" />
+					<Photo src={images.homeTourBanner} alt="" sizes="(min-width: 1232px) 1200px, 100vw" className="transition-transform duration-700 group-hover:scale-105" />
 					<div className="absolute inset-0 bg-linear-to-r from-black/70 to-transparent" />
 					<p className="eyebrow relative">Tour & trải nghiệm</p>
 					<h3 className="relative max-w-[560px] font-serif text-3xl leading-tight md:text-4xl">
@@ -228,7 +229,7 @@ export default async function HomePage() {
 				</div>
 			</section>
 
-			<BestPricePopup />
+			<BestPricePopup image={images.bestPricePopup} />
 		</>
 	);
 }

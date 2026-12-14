@@ -12,13 +12,22 @@ const AUTOPLAY_MS = 6000;
 export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children?: ReactNode }) {
 	const [index, setIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
-	const current = slides[index];
+	// Quản trị có thể tắt bớt banner: giữ chỉ số trong giới hạn, không có banner thì chỉ hiện thanh đặt phòng.
+	const current = slides[index] ?? slides[0];
 
 	useEffect(() => {
 		if (paused || slides.length < 2) return;
 		const timer = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), AUTOPLAY_MS);
 		return () => window.clearInterval(timer);
 	}, [paused, slides.length]);
+
+	if (!current) {
+		return (
+			<section className="relative flex flex-col bg-forest pt-36 pb-10 text-white" aria-label="Đặt phòng">
+				<div className="container-site flex flex-col items-center gap-7">{children}</div>
+			</section>
+		);
+	}
 
 	const go = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length);
 	const arrowClass =

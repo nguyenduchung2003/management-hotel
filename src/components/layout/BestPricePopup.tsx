@@ -5,7 +5,6 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Photo } from '@/components/ui/Photo';
 import { ROUTES } from '@/config/site';
-import { photo } from '@/utils/image';
 
 const SEEN_KEY = 'hs_best_price_seen';
 const PERKS = [
@@ -17,7 +16,7 @@ const PERKS = [
 ];
 
 /** Popup "Best price here" — hiện 1 lần mỗi phiên truy cập. */
-export function BestPricePopup() {
+export function BestPricePopup({ image }: { image: string }) {
 	const [open, setOpen] = useState(false);
 
 	useEffect(() => {
@@ -57,7 +56,7 @@ export function BestPricePopup() {
 				onClick={(event) => event.stopPropagation()}
 			>
 				<div className="relative h-[200px] bg-forest">
-					<Photo src={photo('hs-popup', 960, 400)} alt="" sizes="480px" />
+					<Photo src={image} alt="" sizes="480px" />
 				</div>
 				<button
 					type="button"

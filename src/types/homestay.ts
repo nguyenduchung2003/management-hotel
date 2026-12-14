@@ -168,3 +168,20 @@ export interface TravelDirection {
 	from: string;
 	detail: string;
 }
+
+/** Ảnh đơn lẻ trên các trang — quản trị thay theo mùa/dịp lễ (fe_admin → Nội dung website). */
+export interface SiteImages {
+	homeFacade: string;
+	homeInterior: string;
+	homeTourBanner: string;
+	roomsHero: string;
+	offersHero: string;
+	servicesHero: string;
+	galleryHero: string;
+	galleryVideoCover: string;
+	aboutHero: string;
+	aboutOldHouse: string;
+	aboutHost: string;
+	contactHero: string;
+	bestPricePopup: string;
+}

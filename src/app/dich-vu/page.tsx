@@ -7,9 +7,8 @@ import { Icon } from '@/components/ui/Icon';
 import { Photo } from '@/components/ui/Photo';
 import { GoldDivider, SectionHeading } from '@/components/ui/SectionHeading';
 import { ROUTES } from '@/config/site';
-import { getExtraServices, getServiceFeatures } from '@/repository/contentRepository';
+import { getExtraServices, getServiceFeatures, getSiteImages } from '@/repository/contentRepository';
 import { cn } from '@/utils/cn';
-import { photo } from '@/utils/image';
 
 export const metadata: Metadata = {
 	title: 'Ẩm thực & Dịch vụ',
@@ -20,7 +19,7 @@ const INQUIRY_ANCHOR = 'gui-yeu-cau';
 
 export default async function ServicesPage(props: PageProps<'/dich-vu'>) {
 	const params = await props.searchParams;
-	const [services, extras] = await Promise.all([getServiceFeatures(), getExtraServices()]);
+	const [services, extras, images] = await Promise.all([getServiceFeatures(), getExtraServices(), getSiteImages()]);
 	const selected = services.find((service) => service.slug === params['dich-vu']);
 	const topics = [...services.map((service) => service.name), 'Dịch vụ khác'];
 
@@ -29,7 +28,7 @@ export default async function ServicesPage(props: PageProps<'/dich-vu'>) {
 			<PageHero
 				title="Ẩm thực & Dịch vụ"
 				subtitle="Từ bữa sáng đậm vị Hà Nội đến liệu pháp spa thư giãn – mọi trải nghiệm đều trong tầm tay."
-				image={photo('hs-services-hero', 1920, 1040)}
+				image={images.servicesHero}
 			/>
 
 			<section className="container-site flex flex-col gap-20 py-20 lg:gap-24 lg:py-24">

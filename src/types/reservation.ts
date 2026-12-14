@@ -53,8 +53,16 @@ export interface BookingQuote {
 }
 
 export type PaymentMethod = 'card' | 'vnpay' | 'momo' | 'pay_at_property';
-export type ReservationStatus = 'pending_payment' | 'confirmed' | 'cancelled';
-export type PaymentStatus = 'unpaid' | 'paid';
+// Các trạng thái do nhân viên cập nhật bên admin (nhận phòng, trả phòng, không đến, hoàn tiền) cũng
+// hiện ở trang tra cứu của khách.
+export type ReservationStatus =
+	| 'pending_payment'
+	| 'confirmed'
+	| 'checked_in'
+	| 'checked_out'
+	| 'cancelled'
+	| 'no_show';
+export type PaymentStatus = 'unpaid' | 'paid' | 'refunded';
 
 export interface GuestDetails {
 	title: 'mr' | 'ms';

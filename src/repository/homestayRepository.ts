@@ -6,12 +6,13 @@ import {
 	STATS,
 	TRAVEL_DIRECTIONS,
 } from '@/mocks/homestay';
+import { apiGetOr } from '@/repository/apiClient';
 import { respond } from '@/repository/mockClient';
 import type { Award, CoreValue, Faq, HomestayInfo, Stat, TravelDirection } from '@/types/homestay';
 
-// GET /api/homestay
+// GET /api/homestay — thông tin liên hệ, giờ nhận/trả phòng (quản trị sửa trong Cài đặt)
 export function getHomestayInfo(): Promise<HomestayInfo> {
-	return respond(HOMESTAY_INFO, 0);
+	return apiGetOr('/homestay', HOMESTAY_INFO);
 }
 
 // GET /api/faqs
