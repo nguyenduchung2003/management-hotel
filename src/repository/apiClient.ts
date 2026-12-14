@@ -1,6 +1,10 @@
 // Client gọi API (mock-api hiện tại, BE thật sau này). Dùng được ở cả server component và client component.
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+
+// Trình duyệt gọi qua NEXT_PUBLIC_API_URL (có thể là đường dẫn tương đối "/api", được next.config chuyển tiếp tới API).
+// Phía server cần URL tuyệt đối, đặt riêng bằng API_INTERNAL_URL (mặc định dùng lại NEXT_PUBLIC_API_URL).
+export const API_URL = typeof window === 'undefined' ? (process.env.API_INTERNAL_URL ?? PUBLIC_API_URL) : PUBLIC_API_URL;
 
 export class ApiError extends Error {
 	status: number;

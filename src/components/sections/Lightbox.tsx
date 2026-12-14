@@ -56,7 +56,7 @@ export function Lightbox({ images, index, onClose, onChange }: LightboxProps) {
 						alt={current.caption}
 						fill
 						sizes="(min-width: 1024px) 1024px, 100vw"
-						unoptimized={current.src.startsWith('http')}
+						unoptimized={current.src.startsWith('http') || current.src.startsWith('/uploads/')}
 						className="object-contain"
 					/>
 				</div>

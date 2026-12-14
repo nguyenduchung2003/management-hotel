@@ -19,7 +19,7 @@ export function Photo({ src, alt, sizes = '100vw', preload, className }: PhotoPr
 			sizes={sizes}
 			preload={preload}
 			// Ảnh mock từ picsum có redirect — bỏ tối ưu; ảnh thật trong /public sẽ được tối ưu.
-			unoptimized={src.startsWith('http')}
+			unoptimized={src.startsWith('http') || src.startsWith('/uploads/')}
 			className={cn('object-cover', className)}
 		/>
 	);
